@@ -1,29 +1,17 @@
-ARIA HAVALEH Telegram group recorder
+Aria Havaleh Bot — Render Web Service
 
-Deploy as a Railway worker.
+Files:
+- main.py
+- requirements.txt
 
-Required Railway Variable:
-BOT_TOKEN = your Telegram bot token (keep it secret)
+Render settings:
+- Language: Python 3
+- Branch: main
+- Root Directory: leave blank
+- Build Command: pip install -r requirements.txt
+- Start Command: uvicorn main:api --host 0.0.0.0 --port $PORT
+- Environment Variable:
+  - Key: BOT_TOKEN
+  - Value: your Telegram bot token (keep it private)
 
-Optional:
-TIMEZONE = Asia/Tehran
-
-Behavior:
-- Reads text messages and media captions in groups/supergroups.
-- Replies directly to each member's message with the sender, Telegram user ID,
-  timestamp, and the original text.
-- Ignores bot messages to prevent loops.
-- A normal member cannot delete a message sent by the bot; group admins/owner can.
-- The bot cannot prevent the original sender or an admin from deleting the original message.
-- This is a group record/receipt, not a legal determination that a transaction is valid.
-
-Telegram setup:
-- In BotFather, turn Group Privacy OFF.
-- Add the bot to the group.
-- Give it permission to send messages. Admin status is not required for replying,
-  but can be used if the group restricts members/bots.
-- Keep the token private. Never publish it in GitHub or send it in chat.
-
-Important:
-- This starter does not create a separate external database. The bot's reply in
-  the Telegram group is the visible retained record. Railway must keep the worker running.
+The app uses Render's RENDER_EXTERNAL_URL automatically and configures the Telegram webhook on startup.
